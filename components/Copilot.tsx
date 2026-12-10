@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { pattern } from "@/lib/content";
+import { ChatArtifact } from "./ChatArtifact";
 
 // Demo del patrón «acciones seguras con IA». Todo ocurre en el navegador:
 // simula la propuesta, la validación del servidor y la confirmación de la persona.
@@ -133,6 +134,7 @@ export function Copilot() {
                 {(stage === "validating" || stage === "ready") && (
                   <div className="prop__ttl" aria-hidden="true"><i /></div>
                 )}
+                {stage !== "done" && (
                 <ul className="checks">
                   {pattern.checks.map((c, i) => (
                     <li key={c}>
@@ -143,6 +145,7 @@ export function Copilot() {
                     </li>
                   ))}
                 </ul>
+                )}
 
                 {(stage === "validating" || stage === "ready") && (
                   <div className="prop__actions">
@@ -157,6 +160,7 @@ export function Copilot() {
 
                 {stage === "done" && (
                   <div className="result msg">
+                    <ChatArtifact kind={pick} />
                     <div className="result__ok">
                       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <circle cx="12" cy="12" r="10" />
