@@ -1,0 +1,30 @@
+
+# ============================================================================
+# BEGIN portafolio — portafolio de David Cabezas (stack /opt/portafolio)
+# La app (contenedor «portafolio», unido a esta red) no publica puertos: Caddy
+# termina el TLS y le pasa el tráfico. Ver deploy/README.md del repo TobbenTT/Portafolio.
+# ============================================================================
+(portafolio_sitio) {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy portafolio:3000
+	log {
+		output file /var/log/caddy/portafolio.log
+	}
+}
+
+# Dirección provisional mientras tobben.site siga apuntando a GitHub Pages.
+# No se indexa, para que los buscadores no la tomen como la principal.
+portafolio.demos.tobben.site {
+	import portafolio_sitio
+	header X-Robots-Tag "noindex, nofollow"
+}
+
+tobben.site {
+	import portafolio_sitio
+}
+
+www.tobben.site {
+	redir https://tobben.site{uri} permanent
+}
+# END portafolio

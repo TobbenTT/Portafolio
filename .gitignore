@@ -1,24 +1,22 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
+# dependencias y compilación
 node_modules
-dist
-dist-ssr
-*.local
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
 
-# Editor directories and files
+# entorno
+.env*
+!.env.example
+
+# registros
+*.log
+
+# editor y sistema
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+
+# capturas de verificación
+.playwright-mcp

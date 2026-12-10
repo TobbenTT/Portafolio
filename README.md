@@ -1,52 +1,41 @@
-# Portfolio - Clean Slate 👨‍💻
+# Portafolio · David Cabezas
 
-Professional portfolio for **David Cabezas (TobbenTT)**, Backend Engineer & Architectural Strategist.
+Next.js 16 + TypeScript, salida `standalone` en Docker, servido desde la VPS `2.24.99.205` detrás del Caddy compartido (`frd-caddy`).
 
-Built with a **"Clean Slate"** visual philosophy: minimalist, content-focused, and high-performance.
+- Contenido: [lib/content.ts](lib/content.ts) (textos, proyectos, cifras).
+- Nube de partículas de la portada: [lib/hero-scene.ts](lib/hero-scene.ts).
+- Estilos y animaciones: [app/globals.css](app/globals.css).
 
-![Clean Slate Concept](https://img.shields.io/badge/Style-Minimalist-black) ![React](https://img.shields.io/badge/React-18-blue) ![Vite](https://img.shields.io/badge/Vite-Fast-purple)
+## Desarrollo
 
-## 🚀 Features
+```bash
+npm install
+npm run dev          # http://localhost:3000
+npm run lint && npm run typecheck && npm run build
+```
 
-- **Modern Tech Stack**: Built with React + Vite for speed and scalability.
-- **Dual Identity**: Seamlessly integrates professional identity (David Cabezas) with developer alias (TobbenTT).
-- **Dark/Light Mode**: Smooth theme transitions with persistent state.
-- **Glassmorphism**: Premium visual details on Navbar and Code Terminal.
-- **Responsive Design**: Fully optimized for Desktop, Tablet, and Mobile.
-- **Interactive Elements**:
-    - "Terminal" visual in Hero section.
-    - Career Timeline.
-    - Project Gallery with status indicators.
-    - Categorized Tech Stack.
+## Publicar
 
-## 🛠️ Stack
+Desde Git Bash, con Docker Desktop abierto y la llave `~/.ssh/id_ed25519`:
 
-- **Core**: React, JavaScript (ES6+).
-- **Styling**: Vanilla CSS (Variables, Flexbox/Grid) - No heavy UI frameworks.
-- **Build Tool**: Vite.
+```bash
+bash deploy/deploy.sh
+```
 
-## 📦 Installation & Run
+Construye la imagen en el PC, la envía a `/opt/portafolio` y, si la versión nueva no queda sana, vuelve sola a la anterior.
 
-1.  **Clone the repository**:
-    ```bash
-    git clone https://github.com/TobbenTT/Portafolio.git
-    cd Portafolio
-    ```
+## Dominio
 
-2.  **Install dependencies**:
-    ```bash
-    npm install
-    ```
+`https://tobben.site` (DNS en Hostinger: `A @` y `A www` → `2.24.99.205`). `www` redirige a la dirección principal. `portafolio.demos.tobben.site` sigue activo pero sin indexar.
 
-3.  **Start Development Server**:
-    ```bash
-    npm run dev
-    ```
+### Ojo con el Caddyfile de la VPS
 
-4.  **Build for Production**:
-    ```bash
-    npm run build
-    ```
+`/opt/funeraria/caddy/Caddyfile` está montado como archivo suelto y **el contenedor ve una copia vieja** (otro inode). Por eso `caddy reload --config /etc/caddy/Caddyfile` recarga una versión desactualizada y bota sitios. Hasta reiniciar `frd-caddy` (lo que vuelve a enlazar el archivo), recargar así:
 
----
-© 2024 TobbenTT / David Cabezas.
+```bash
+cp -p /opt/funeraria/caddy/Caddyfile /opt/funeraria/caddy/Caddyfile.bak-$(date +%Y%m%d-%H%M%S)
+# editar /opt/funeraria/caddy/Caddyfile
+docker cp /opt/funeraria/caddy/Caddyfile frd-caddy:/tmp/Caddyfile.actual
+docker exec frd-caddy caddy validate --config /tmp/Caddyfile.actual --adapter caddyfile \
+  && docker exec frd-caddy caddy reload --config /tmp/Caddyfile.actual --adapter caddyfile
+```

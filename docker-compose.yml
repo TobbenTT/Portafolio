@@ -1,0 +1,30 @@
+# Stack del portafolio en la VPS (/opt/portafolio).
+#
+# El Caddy que ocupa 80/443 pertenece al stack de la funeraria: este contenedor se
+# une a su red (funeraria_default) y Caddy le pasa el tráfico a portafolio:3000.
+# No publica puertos. El nombre del servicio es único en esa red a propósito
+# (ahí ya existen web, api, db, caddy…).
+name: portafolio
+
+services:
+  portafolio:
+    image: portafolio-app:latest
+    restart: unless-stopped
+    # La VPS es compartida: un problema aquí no debe afectar a los otros sitios.
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 100
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /app/.next/cache
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - funeraria_default
+
+networks:
+  funeraria_default:
+    external: true
