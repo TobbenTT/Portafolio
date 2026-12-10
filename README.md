@@ -30,12 +30,15 @@ Construye la imagen en el PC, la envía a `/opt/portafolio` y, si la versión nu
 
 ### Ojo con el Caddyfile de la VPS
 
-`/opt/funeraria/caddy/Caddyfile` está montado como archivo suelto y **el contenedor ve una copia vieja** (otro inode). Por eso `caddy reload --config /etc/caddy/Caddyfile` recarga una versión desactualizada y bota sitios. Hasta reiniciar `frd-caddy` (lo que vuelve a enlazar el archivo), recargar así:
+`/opt/funeraria/caddy/Caddyfile` está montado en `frd-caddy` como archivo suelto. Si se reemplaza el archivo en vez de editarlo en el mismo lugar (`scp`, `sed -i`, algunos editores), el contenedor sigue viendo la versión anterior y una recarga **bota sitios**. Para editarlo:
 
 ```bash
-cp -p /opt/funeraria/caddy/Caddyfile /opt/funeraria/caddy/Caddyfile.bak-$(date +%Y%m%d-%H%M%S)
-# editar /opt/funeraria/caddy/Caddyfile
-docker cp /opt/funeraria/caddy/Caddyfile frd-caddy:/tmp/Caddyfile.actual
-docker exec frd-caddy caddy validate --config /tmp/Caddyfile.actual --adapter caddyfile \
-  && docker exec frd-caddy caddy reload --config /tmp/Caddyfile.actual --adapter caddyfile
+F=/opt/funeraria/caddy/Caddyfile
+cp -p $F $F.bak-$(date +%Y%m%d-%H%M%S)
+# editar escribiendo en el mismo archivo (cat >> $F, python open(p,"w"), nano)
+docker exec frd-caddy sh -c 'cat /etc/caddy/Caddyfile' | cmp - $F   # debe salir sin diferencias
+docker exec frd-caddy caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile \
+  && docker exec frd-caddy caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile
 ```
+
+Si `cmp` muestra diferencias, `docker restart frd-caddy` vuelve a enlazar el archivo (corta todos los sitios uno o dos segundos). Después de recargar, comprobar con curl **todos** los dominios, no solo el que se cambió.
