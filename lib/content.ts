@@ -1,7 +1,7 @@
 // Todo el contenido del sitio vive aquí: los componentes solo lo dibujan.
 
 export const site = {
-  url: "https://tobben.site",
+  url: "https://tobben.site/portafolio/tobben",
   name: "David Cabezas",
   title: "David Cabezas · Full-stack y agentes de IA",
   description:
@@ -9,7 +9,7 @@ export const site = {
   email: "david.cabezas.armando@gmail.com",
   github: "https://github.com/TobbenTT",
   linkedin: "https://www.linkedin.com/in/david-cabezas-a91554284",
-  corp: "https://web.tobben.site",
+  corp: "https://tobben.site",
 } as const;
 
 export const nav = [
@@ -168,8 +168,8 @@ export const projects: Project[] = [
     title: "EpicAnimes",
     desc: "Tienda de artículos de anime con web en React, API en Node y PostgreSQL. La app Android es la caja del local: ventas en tienda o evento escaneando códigos, programa de socios, entrada de mercadería y conteo de inventario.",
     stack: "React · Node · PostgreSQL · Kotlin · Compose",
-    front: { src: "/shots/epicanimes-inicio.webp", w: 504, h: 1008, alt: "Pantalla de inicio de la app de EpicAnimes" },
-    back: { src: "/shots/epicanimes-ventas.webp", w: 504, h: 1008, alt: "" },
+    front: { src: "/portafolio/tobben/shots/epicanimes-inicio.webp", w: 504, h: 1008, alt: "Pantalla de inicio de la app de EpicAnimes" },
+    back: { src: "/portafolio/tobben/shots/epicanimes-ventas.webp", w: 504, h: 1008, alt: "" },
     link: { href: "https://epicanimes.cl", label: "epicanimes.cl" },
   },
   {
@@ -178,7 +178,7 @@ export const projects: Project[] = [
     title: "Funeraria Rey David",
     desc: "Sitio con obituarios, galería, comentarios y guía de trámites, más su API REST y panel de administración. La app Android lleva los obituarios y los servicios al teléfono.",
     stack: "PHP · API REST · Kotlin · Compose",
-    front: { src: "/shots/funeraria-web.webp", w: 504, h: 1091, alt: "Sitio de Funeraria Rey David visto en un teléfono" },
+    front: { src: "/portafolio/tobben/shots/funeraria-web.webp", w: 504, h: 1091, alt: "Sitio de Funeraria Rey David visto en un teléfono" },
     link: { href: "https://funerariareydavid.cl", label: "funerariareydavid.cl" },
   },
   {
@@ -187,8 +187,8 @@ export const projects: Project[] = [
     title: "MeAlcanza",
     desc: "Calculadora de vivienda para Chile: te dice si te alcanza para arrendar o comprar, cuánto te queda cada mes y cuánta plata necesitas para entrar. Funciona sin conexión y sin cuentas.",
     stack: "Kotlin · Compose · Room",
-    front: { src: "/shots/mealcanza-resultado.webp", w: 504, h: 1120, alt: "Pantalla de resultado de MeAlcanza" },
-    back: { src: "/shots/mealcanza-inicio.webp", w: 504, h: 1120, alt: "" },
+    front: { src: "/portafolio/tobben/shots/mealcanza-resultado.webp", w: 504, h: 1120, alt: "Pantalla de resultado de MeAlcanza" },
+    back: { src: "/portafolio/tobben/shots/mealcanza-inicio.webp", w: 504, h: 1120, alt: "" },
   },
   {
     tag: "TobbenCorp · tienda + app Android",
@@ -196,7 +196,7 @@ export const projects: Project[] = [
     title: "MascotasFullChile",
     desc: "Tienda online para mascotas y su app nativa: catálogo, carrito, pago con Webpay, cuenta con Google y 2FA, y administración con inventario por código de barras.",
     stack: "Next.js · PostgreSQL · Kotlin · Compose",
-    front: { src: "/shots/mascotas-web.webp", w: 504, h: 1091, alt: "Tienda de MascotasFullChile vista en un teléfono" },
+    front: { src: "/portafolio/tobben/shots/mascotas-web.webp", w: 504, h: 1091, alt: "Tienda de MascotasFullChile vista en un teléfono" },
     link: { href: "https://mascotasfullchile.cloud", label: "mascotasfullchile.cloud" },
   },
 ];

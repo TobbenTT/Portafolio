@@ -26,7 +26,7 @@ Construye la imagen en el PC, la envía a `/opt/portafolio` y, si la versión nu
 
 ## Dominio
 
-`https://tobben.site` (DNS en Hostinger: `A @` y `A www` → `2.24.99.205`). `www` redirige a la dirección principal. `portafolio.demos.tobben.site` sigue activo pero sin indexar.
+`https://tobben.site/portafolio/tobben`. La portada de `tobben.site` es TobbenCorp, y su bloque de Caddy manda esta ruta al contenedor `portafolio` (DNS en Hostinger: `A @` y `A www` → `2.24.99.205`). `www` redirige a la dirección principal. `portafolio.demos.tobben.site` redirige aquí.
 
 ### Ojo con el Caddyfile de la VPS
 
